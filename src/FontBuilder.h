@@ -28,6 +28,7 @@ class FontBuilderApp : public wxApp
 public:
 	virtual bool OnInit()
 	{
+		SetAppearance(Appearance::System);
 		FontBuilderFrame* frame = new FontBuilderFrame();
 		frame->Show(true);
 		return true;

@@ -11,13 +11,23 @@ foreach(EXCLUDED_FILE IN LISTS EXCLUDE_FILES)
     list(REMOVE_ITEM SOURCES "${EXCLUDED_FILE}")
 endforeach()
 
-find_package(wxWidgets CONFIG REQUIRED)
+find_package(wxWidgets CONFIG REQUIRED COMPONENTS core base)
 find_package(fmt CONFIG REQUIRED)
 
 add_executable(${PROJECT_NAME} ${SOURCES})
 
-target_link_libraries(${PROJECT_NAME} PUBLIC 
-    wx::base wx::core
+set(EXPORT_DIR "${CMAKE_SOURCE_DIR}/Export")
+
+set_target_properties(${PROJECT_NAME} PROPERTIES
+    RUNTIME_OUTPUT_DIRECTORY "${EXPORT_DIR}"
+    RUNTIME_OUTPUT_DIRECTORY_DEBUG "${EXPORT_DIR}"
+    RUNTIME_OUTPUT_DIRECTORY_RELEASE "${EXPORT_DIR}"
+    RUNTIME_OUTPUT_DIRECTORY_RELWITHDEBINFO "${EXPORT_DIR}"
+    RUNTIME_OUTPUT_DIRECTORY_MINSIZEREL "${EXPORT_DIR}"
+)
+
+target_link_libraries(${PROJECT_NAME} PUBLIC
+    wx::core wx::base
     fmt::fmt-header-only
 )
 

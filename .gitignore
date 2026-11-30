@@ -9,3 +9,6 @@ crash.txt
 
 Export/
 assets/base
+
+compile_commands.json
+.cache/
